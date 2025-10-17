@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Extension Security Analyzer",
+  "version": "1.0",
+  "description": "Analyze and rate the permissions of browser extensions. Detects privacy risks and data leak potentials.",
+  "permissions": [
+    "management",
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Extension Security Analyzer"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

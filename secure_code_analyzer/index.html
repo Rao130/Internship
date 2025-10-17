@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Code Analyzer - OWASP Top 10 Scanner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-shield-alt"></i> Secure Code Analyzer</h1>
+                <p>Scan code for OWASP Top 10 vulnerabilities with auto-patching suggestions</p>
+            </div>
+        </header>
+
+        <main>
+            <div class="dashboard">
+                <div class="scan-controls">
+                    <div class="input-section">
+                        <h2><i class="fas fa-code"></i> Code Input</h2>
+                        <div class="code-input-container">
+                            <textarea id="code-input" placeholder="Paste your code here for analysis...">// Example vulnerable code for testing
+function login(username, password) {
+    // Vulnerable to SQL Injection
+    var query = "SELECT * FROM users WHERE username = '" + username + "' AND password = '" + password + "'";
+    db.query(query);
+    
+    // Vulnerable to XSS
+    document.getElementById("output").innerHTML = "<p>Welcome, " + username + "!</p>";
+    
+    // Weak password validation
+    if (password.length < 4) {
+        alert("Password too short");
+    }
+}
+
+// Vulnerable to CSRF
+function transferFunds(amount, toAccount) {
+    // No CSRF token validation
+    fetch('/transfer', {
+        method: 'POST',
+        body: JSON.stringify({amount: amount, to: toAccount})
+    });
+}</textarea>
+                            <div class="file-upload">
+                                <label for="file-upload" class="file-upload-label">
+                                    <i class="fas fa-file-upload"></i> Upload Code File
+                                </label>
+                                <input type="file" id="file-upload" accept=".js,.py,.php,.java,.html,.css">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scan-options">
+                        <h2><i class="fas fa-cog"></i> Scan Options</h2>
+                        <div class="options-container">
+                            <div class="option-group">
+                                <label>Language:</label>
+                                <select id="language-select">
+                                    <option value="javascript">JavaScript</option>
+                                    <option value="python">Python</option>
+                                    <option value="php">PHP</option>
+                                    <option value="java">Java</option>
+                                    <option value="html">HTML</option>
+                                </select>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label>Severity:</label>
+                                <select id="severity-select">
+                                    <option value="all">All Vulnerabilities</option>
+                                    <option value="high">High & Critical Only</option>
+                                    <option value="medium">Medium & Above</option>
+                                </select>
+                            </div>
+                            
+                            <div class="option-group">
+                                <label><input type="checkbox" id="auto-patch" checked> Auto-Patch Suggestions</label>
+                            </div>
+                            
+                            <button id="scan-button" class="scan-btn">
+                                <i class="fas fa-search"></i> Scan Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-section">
+                    <h2><i class="fas fa-bug"></i> Vulnerability Report</h2>
+                    <div class="results-container">
+                        <div class="scan-summary" id="scan-summary">
+                            <div class="summary-placeholder">
+                                <i class="fas fa-file-code"></i>
+                                <p>Run a scan to see vulnerability results</p>
+                            </div>
+                        </div>
+                        
+                        <div class="vulnerabilities-list" id="vulnerabilities-list">
+                            <!-- Vulnerabilities will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>Secure Code Analyzer - Protecting against OWASP Top 10 vulnerabilities</p>
+                <p>For educational and security auditing purposes only</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="analyzer.js"></script>
+</body>
+</html>

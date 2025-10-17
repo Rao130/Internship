@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Encryption & Decryption Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔒 Text Encryption & Decryption Tool</h1>
+            <p>Secure your messages with advanced encryption algorithms</p>
+        </header>
+
+        <main>
+            <div class="algorithm-selector">
+                <label for="algorithm">Select Algorithm:</label>
+                <select id="algorithm">
+                    <option value="aes">AES</option>
+                    <option value="des">DES</option>
+                    <option value="rsa">RSA</option>
+                    <option value="blowfish">Blowfish</option>
+                </select>
+            </div>
+
+            <div class="key-section">
+                <div class="key-input">
+                    <label for="encryption-key">Encryption Key:</label>
+                    <input type="text" id="encryption-key" placeholder="Enter your encryption key">
+                    <button id="generate-key">Generate Key</button>
+                </div>
+            </div>
+
+            <div class="text-section">
+                <div class="input-group">
+                    <label for="plaintext">Plain Text:</label>
+                    <textarea id="plaintext" placeholder="Enter text to encrypt"></textarea>
+                </div>
+
+                <div class="actions">
+                    <button id="encrypt-btn">Encrypt</button>
+                    <button id="decrypt-btn">Decrypt</button>
+                    <button id="copy-result">Copy Result</button>
+                </div>
+
+                <div class="input-group">
+                    <label for="encrypted-text">Encrypted Text:</label>
+                    <textarea id="encrypted-text" placeholder="Encrypted text will appear here"></textarea>
+                </div>
+            </div>
+
+            <div class="file-sharing">
+                <h3>File Sharing</h3>
+                <div class="file-upload">
+                    <input type="file" id="file-input">
+                    <button id="encrypt-file">Encrypt & Share File</button>
+                </div>
+                <div class="download-section">
+                    <button id="download-file">Download Encrypted File</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2023 Text Encryption & Decryption Tool | Secure your communications</p>
+        </footer>
+    </div>
+
+    <!-- Include CryptoJS for AES and DES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    
+    <!-- Include JSEncrypt for RSA -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsencrypt/3.2.1/jsencrypt.min.js"></script>
+    
+    <!-- Our custom script -->
+    <script src="script.js"></script>
+</body>
+</html>

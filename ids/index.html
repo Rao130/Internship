@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anomaly-Based Intrusion Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Anomaly-Based Intrusion Detection System</h1>
+            <p>Monitoring network and file system behavior for abnormal actions</p>
+        </header>
+
+        <main>
+            <section class="dashboard">
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-indicator active"></span>
+                        <span>System Status: Active</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-indicator" id="monitoringStatus"></span>
+                        <span>Monitoring: <span id="monitoringType">None</span></span>
+                    </div>
+                    <div class="status-item">
+                        <span class="alert-count" id="alertCount">0</span>
+                        <span>Alerts</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="startNetworkMonitor" class="control-btn">Start Network Monitoring</button>
+                    <button id="startFileMonitor" class="control-btn">Start File System Monitoring</button>
+                    <button id="stopMonitor" class="control-btn stop-btn" disabled>Stop Monitoring</button>
+                </div>
+
+                <div class="monitoring-view">
+                    <div class="panel network-panel">
+                        <h2>Network Activity</h2>
+                        <div class="activity-log" id="networkLog">
+                            <p class="log-placeholder">Network monitoring not active</p>
+                        </div>
+                    </div>
+
+                    <div class="panel filesystem-panel">
+                        <h2>File System Activity</h2>
+                        <div class="activity-log" id="fileLog">
+                            <p class="log-placeholder">File system monitoring not active</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alerts-panel">
+                    <h2>Security Alerts</h2>
+                    <div class="alerts-container" id="alertsContainer">
+                        <p class="alert-placeholder">No alerts detected</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Anomaly-Based Intrusion Detection System &copy; 2025</p>
+        </footer>
+    </div>
+
+    <script src="ids.js"></script>
+</body>
+</html>

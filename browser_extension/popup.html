@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Security Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Browser Extension Security Analyzer</h1>
+            <p>Analyze permissions, detect privacy risks, and identify data leak potentials</p>
+        </header>
+
+        <main>
+            <section class="analyzer-section">
+                <h2>Extension Analysis</h2>
+                <div class="input-group">
+                    <button id="analyzeExtensionsBtn">Analyze Installed Extensions</button>
+                </div>
+
+                <div class="result-container" id="resultContainer">
+                    <div class="security-rating">
+                        <h3>Overall Security Rating</h3>
+                        <div class="rating-meter">
+                            <div class="rating-bar" id="ratingBar"></div>
+                        </div>
+                        <p id="ratingText">Analyze extensions to get rating</p>
+                    </div>
+
+                    <div class="risk-summary">
+                        <h3>Risk Summary</h3>
+                        <div class="risk-stats">
+                            <div class="stat-card">
+                                <span class="stat-value" id="totalExtensions">0</span>
+                                <span class="stat-label">Total Extensions</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-value" id="highRisk">0</span>
+                                <span class="stat-label">High Risk</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-value" id="mediumRisk">0</span>
+                                <span class="stat-label">Medium Risk</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-value" id="lowRisk">0</span>
+                                <span class="stat-label">Low Risk</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detailed-results">
+                        <h3>Detailed Analysis</h3>
+                        <div id="extensionList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="permissions-section">
+                <h2>Permission Risk Levels</h2>
+                <div class="permission-info">
+                    <div class="risk-level high">
+                        <h4>High Risk Permissions</h4>
+                        <ul>
+                            <li>&lt;all_urls&gt; - Access to all websites</li>
+                            <li>tabs - Access browser tab information</li>
+                            <li>history - Read browser history</li>
+                            <li>bookmarks - Access bookmarks</li>
+                            <li>clipboardRead - Read clipboard data</li>
+                        </ul>
+                    </div>
+                    <div class="risk-level medium">
+                        <h4>Medium Risk Permissions</h4>
+                        <ul>
+                            <li>storage - Access local storage</li>
+                            <li>notifications - Display notifications</li>
+                            <li>contextMenus - Modify context menus</li>
+                            <li>cookies - Access cookies</li>
+                        </ul>
+                    </div>
+                    <div class="risk-level low">
+                        <h4>Low Risk Permissions</h4>
+                        <ul>
+                            <li>activeTab - Access current tab only</li>
+                            <li>alarms - Schedule background tasks</li>
+                            <li>idle - Detect user idle status</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Browser Extension Security Analyzer &copy; 2025</p>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

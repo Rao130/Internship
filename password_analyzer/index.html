@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Analyzer Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Password Analyzer Tool</h1>
+            <p>Check password strength using entropy and get suggestions for stronger alternatives</p>
+        </header>
+
+        <main>
+            <section class="analyzer-section">
+                <h2>Password Strength Analyzer</h2>
+                <div class="input-group">
+                    <label for="passwordInput">Enter Password:</label>
+                    <input type="password" id="passwordInput" placeholder="Type your password here">
+                    <button id="analyzeBtn">Analyze Password</button>
+                </div>
+
+                <div class="result-container" id="resultContainer">
+                    <div class="strength-meter">
+                        <h3>Password Strength</h3>
+                        <div class="meter">
+                            <div class="strength-bar" id="strengthBar"></div>
+                        </div>
+                        <p id="strengthText">Enter a password to analyze</p>
+                    </div>
+
+                    <div class="entropy-info">
+                        <h3>Entropy Analysis</h3>
+                        <p>Entropy: <span id="entropyValue">0</span> bits</p>
+                        <p>Estimated Crack Time: <span id="crackTime">N/A</span></p>
+                    </div>
+
+                    <div class="suggestions">
+                        <h3>Suggestions for Improvement</h3>
+                        <ul id="suggestionsList">
+                            <li>Enter a password to get suggestions</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="scanner-section">
+                <h2>Saved Passwords Scanner</h2>
+                <div class="input-group">
+                    <label for="passwordList">Paste Saved Passwords (one per line):</label>
+                    <textarea id="passwordList" placeholder="Paste your saved passwords here, one per line"></textarea>
+                    <button id="scanBtn">Scan Passwords</button>
+                </div>
+
+                <div class="scan-results" id="scanResults">
+                    <h3>Scan Results</h3>
+                    <div id="weakPasswordsList"></div>
+                    <div id="scanSummary"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Password Analyzer Tool &copy; 2025</p>
+        </footer>
+    </div>
+
+    <script src="password-analyzer.js"></script>
+</body>
+</html>

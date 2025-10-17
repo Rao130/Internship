@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ransomware Simulator - Educational Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ransomware Simulator</h1>
+            <p>Educational Tool for Controlled Lab Environments</p>
+            <div class="warning-banner">
+                <span class="warning-icon">⚠️</span>
+                <span class="warning-text">FOR EDUCATIONAL PURPOSES ONLY - USE IN CONTROLLED LAB ENVIRONMENTS ONLY</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="dashboard">
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-indicator" id="simulatorStatus"></span>
+                        <span>Simulator Status: <span id="statusText">Idle</span></span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-indicator" id="infectionStatus"></span>
+                        <span>Infection Status: <span id="infectionText">Not Active</span></span>
+                    </div>
+                    <div class="status-item">
+                        <span class="file-count" id="encryptedCount">0</span>
+                        <span>Files Encrypted</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="startSimulation" class="control-btn start-btn">Start Simulation</button>
+                    <button id="stopSimulation" class="control-btn stop-btn" disabled>Stop Simulation</button>
+                    <button id="resetSimulation" class="control-btn reset-btn">Reset Simulation</button>
+                </div>
+
+                <div class="simulation-view">
+                    <div class="panel file-system-panel">
+                        <h2>File System Simulation</h2>
+                        <div class="file-system" id="fileSystem">
+                            <div class="file-placeholder">Simulation not active</div>
+                        </div>
+                    </div>
+
+                    <div class="panel ransom-note-panel">
+                        <h2>Ransom Note</h2>
+                        <div class="ransom-note" id="ransomNote">
+                            <div class="note-placeholder">No ransom note generated</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="education-panel">
+                    <h2>Educational Information</h2>
+                    <div class="education-content">
+                        <div class="detection-strategies">
+                            <h3>Detection Strategies</h3>
+                            <ul>
+                                <li>Monitor for unusual file encryption patterns</li>
+                                <li>Watch for rapid file modifications across directories</li>
+                                <li>Detect unauthorized access to file system APIs</li>
+                                <li>Look for suspicious network connections</li>
+                                <li>Identify processes with unusual resource consumption</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="backup-strategies">
+                            <h3>Backup Strategies</h3>
+                            <ul>
+                                <li>Regular automated backups to separate storage</li>
+                                <li>Versioned backups to recover from any point</li>
+                                <li>Offline/air-gapped backups for critical data</li>
+                                <li>Test backup restoration regularly</li>
+                                <li>Follow the 3-2-1 backup rule (3 copies, 2 media, 1 offsite)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Ransomware Simulator - Educational Tool &copy; 2025 | FOR AUTHORIZED TRAINING ONLY</p>
+        </footer>
+    </div>
+
+    <script src="simulator.js"></script>
+</body>
+</html>
